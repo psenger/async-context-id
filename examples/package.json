@@ -6,9 +6,9 @@
     "start": "node bin/www"
   },
   "dependencies": {
-    "@faker-js/faker": "^9.4.0",
-    "express": "^5.0.0",
-    "uuid": "^11.0.5",
-    "winston": "^3.17.0"
+    "@faker-js/faker": "^10.6.0",
+    "express": "^5.3.0",
+    "uuid": "^11.1.1",
+    "winston": "^3.19.0"
   }
 }
