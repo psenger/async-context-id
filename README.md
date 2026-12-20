@@ -1,7 +1,7 @@
 # [async-context-id](https://github.com/psenger/async-context-id#readme)
 
 > [!TAG]
-> 0.1.1
+> 0.1.2
 
 A lightweight, powerful correlation ID tracking and context store written for Node.js that automatically propagates context through async operations using Node's `async_hooks`. Perfect for distributed tracing, request tracking, and logging correlation in micro services architectures.
 
@@ -820,22 +820,22 @@ class TrackedEmitter extends EventEmitter {
 ## Contributing
 
 Thanks for contributing! 😁 Here are some rules that will make your change to
-markdown-fences fruitful.
+async-context-id fruitful.
 
 ### Rules
 
-* Raise a ticket to the feature or bug can be discussed
+* Raise a ticket so the feature or bug can be discussed
 * Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
 * You are expected to add a unit test or two to cover the proposed changes.
 * Please run the tests and make sure tests are all passing before submitting your pull request
 * Do as the Romans do and stick with existing whitespace and formatting conventions (i.e., tabs instead of spaces, etc)
-  * we have provided the following: `.editorconfig` and `.eslintrc`
-  * Don't tamper with or change `.editorconfig` and `.eslintrc`
+  * we have provided the following: `.editorconfig` and `eslint.config.mjs`
+  * Don't tamper with or change `.editorconfig` and `eslint.config.mjs`
 * Please consider adding an example under examples/ that demonstrates any new functionality
 
 ### Commit Message
 
-This module uses [release-please](https://github.com/googleapis/release-please) which
+This module uses [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) which
 needs commit messages to look like the following [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
 ```
@@ -898,19 +898,20 @@ This project directly uses the following open-source packages:
 
 ### Development Dependencies
 
+- [@eslint/js](https://github.com/eslint/eslint) - MIT License
 - [@psenger/markdown-fences](https://github.com/psenger/markdown-fences) - MIT License
+- [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) - ISC License
+- [eslint](https://github.com/eslint/eslint) - MIT License
 - [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier) - MIT License
 - [eslint-plugin-jest](https://github.com/jest-community/eslint-plugin-jest) - MIT License
 - [eslint-plugin-prettier](https://github.com/prettier/eslint-plugin-prettier) - MIT License
-- [eslint](https://github.com/eslint/eslint) - MIT License
-- [jest-html-reporters](https://github.com/Hazyzh/jest-html-reporters) - MIT License
+- [globals](https://github.com/sindresorhus/globals) - MIT License
 - [jest](https://github.com/jestjs/jest) - MIT License
+- [jest-html-reporters](https://github.com/Hazyzh/jest-html-reporters) - MIT License
 - [jsdoc](https://github.com/jsdoc/jsdoc) - Apache-2.0 License
-- [license-checker](https://github.com/davglass/license-checker) - BSD-3-Clause License
 - [markdown-toc](https://github.com/jonschlinkert/markdown-toc) - MIT License
 - [prettier](https://github.com/prettier/prettier) - MIT License
-- [rimraf](https://github.com/isaacs/rimraf) - ISC License
+- [rimraf](https://github.com/isaacs/rimraf) - BlueOak-1.0.0 License
 - [rollup](https://github.com/rollup/rollup) - MIT License
-- [standard-version](https://github.com/conventional-changelog/standard-version) - ISC License
 
 <!--END_SECTION:file:THIRD_PARTY_NOTICES.md-->
