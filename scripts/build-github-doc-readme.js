@@ -3,8 +3,8 @@ const { writeFileSync, readFileSync} = require('fs')
 
 const { readContents, injectFileFencePosts, injectCodeFencePosts, injectToc } = require('@psenger/markdown-fences')
 const toc = require('markdown-toc')
-const licenseChecker = require('license-checker')
 
+const { generateThirdPartyNotices } = require('./generate-third-party-notices')
 const StringReplacer = require('./string-replacer')
 const {devDependencies, dependencies, version, description, homepage} = require('../package.json')
 
@@ -15,65 +15,6 @@ const PATHS = {
   readme: join(__dirname, '..', 'docs', 'README.md'),
   sourceFiles: join(__dirname, '..', 'src', '*.js')
 }
-
-const createItemTemplate = ({name, repository, licenses}) =>
-  `\n- [${name}](${repository}) - ${licenses} License`
-
-const createTemplate = (depth = 0, {dependencies = [], developmentDependencies = []} = { dependencies: [], developmentDependencies: [] }) => `
-${'#'.repeat(depth)} Acknowledgments
-
-This project directly uses the following open-source packages:
-
-${'#'.repeat(depth)}# Dependencies
-${dependencies.length ? dependencies.map(createItemTemplate).join('') : '\n- None'}
-
-${'#'.repeat(depth)}# Development Dependencies
-${developmentDependencies.length ? developmentDependencies.map(createItemTemplate).join('') : '\n- None'}
-`
-
-const parseModuleName = key => {
-  if (key.startsWith('@')) {
-    const scopedParts = key.split('@')
-    return `@${scopedParts[1]}`
-  }
-  return key.split('@')[0]
-}
-
-const categorizeModules = (dependenciesObj, devMod, prodMod) => {
-  const categorizedModules = Object
-    .entries(dependenciesObj)
-    .reduce((acc, [key, value]) => {
-      const moduleName = parseModuleName(key)
-      const moduleData = {...value, name: moduleName}
-
-      if (devMod.has(moduleName)) {
-        acc.developmentDependencies[moduleName] = moduleData
-      } else if (prodMod.has(moduleName)) {
-        acc.dependencies[moduleName] = moduleData
-      }
-
-      return acc
-    }, {dependencies: {}, developmentDependencies: {}})
-
-  return {
-    dependencies: Object.values(categorizedModules.dependencies),
-    developmentDependencies: Object.values(categorizedModules.developmentDependencies)
-  }
-}
-
-const initLicenseChecker = (findModules, devModules, prodModules, outputFile) =>
-  new Promise((resolve, reject) => {
-    licenseChecker.init({
-      start: PATHS.root
-    }, (err, packages) => {
-      if (err) return reject(err)
-
-      const results = findModules(packages, devModules, prodModules)
-
-      writeFileSync(outputFile, createTemplate(2, results), {encoding: 'utf8'})
-      resolve(results)
-    })
-  })
 
 const compose = (...fns) => args => fns.reduce((p, f) => p.then(f), Promise.resolve(args))
 
@@ -113,8 +54,8 @@ const run = async () => {
   const devModulesDirectlyUsed = new Set(Object.keys(devDependencies || {}))
   const prodModulesDirectlyUsed = new Set(Object.keys(dependencies || {}))
 
-  await initLicenseChecker(
-    categorizeModules,
+  generateThirdPartyNotices(
+    PATHS.root,
     devModulesDirectlyUsed,
     prodModulesDirectlyUsed,
     PATHS.thirdPartyNotice
