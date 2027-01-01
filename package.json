@@ -60,20 +60,20 @@
   "homepage": "https://github.com/psenger/async-context-id#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@psenger/markdown-fences": "^2.0.0",
-    "commit-and-tag-version": "^13.6.1",
+    "@psenger/markdown-fences": "^2.1.0",
+    "commit-and-tag-version": "^13.6.3",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jest": "^29.18.2",
     "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jest": "^30.5.2",
     "jest-html-reporters": "^4.0.0",
     "jsdoc": "^4.0.5",
     "markdown-toc": "^1.2.0",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.5",
-    "rollup": "^4.71.1"
+    "rimraf": "^6.1.7",
+    "rollup": "^5.2.1"
   },
   "overrides": {
     "glob": "^15.0.9",
