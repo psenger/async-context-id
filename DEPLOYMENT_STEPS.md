@@ -13,8 +13,6 @@ These are notes for deploying to NPM. I used `npmrc` to manage my NPM identities
 * Use [Cutting Releases](#cutting-releases) to create the tag and release version
 * push the changes and `tag`,`package.json`,`package-lock.json` and the `CHANGELOG.md` to the `main` branch
 * `npm publish --access public`
-* Then merge the `main` into `dev` and push
-* Then merge the `main` into `publish` and push
 
 ### Cutting Releases
 
