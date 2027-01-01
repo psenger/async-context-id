@@ -90,8 +90,8 @@ Verified against GitHub settings on `main`:
   merge** (merge commits are blocked by linear history).
 - **Conversation resolution**: all review threads must be resolved before merge.
 - **Force pushes / branch deletion**: disabled on `main`.
-- **Delete branch on merge**: currently `false` in GitHub settings — delete
-  merged feature branches manually after merge.
+- **Delete branch on merge**: enabled (`true`) — GitHub automatically deletes
+  merged feature branches.
 - **Required status checks**: not yet enforced on `main` (configure `CI / test`
   from [ci.yaml](./.github/workflows/ci.yaml) after it lands on `main`).
 
@@ -143,7 +143,8 @@ discussion live in GitHub Issues and PRs.
 | `README.md` | Generated from `.README.md` + partials + JSDoc | Committed |
 | `THIRD_PARTY_NOTICES.md` | Generated dependency license notices | Committed |
 | `coverage/` | Jest coverage reports (`lcov`, `index.html`) | Gitignored |
-| `docs/*` | Generated GitHub Pages JSDoc site | Gitignored |
+| `docs/assets/` | Committed brand banner and social preview assets (SVG + PNG) | Committed |
+| `docs/*` | Generated GitHub Pages JSDoc site (except `docs/assets/` and `docs/.gitignore`) | Gitignored |
 
 ## Documentation layout
 
