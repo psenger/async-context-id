@@ -7,7 +7,7 @@
 **Correlation ID tracking and async context storage for Node.js using `async_hooks`.**
 
 [![CI](https://github.com/psenger/async-context-id/actions/workflows/ci.yaml/badge.svg)](https://github.com/psenger/async-context-id/actions/workflows/ci.yaml)
-[![Version](https://img.shields.io/badge/version-0.1.3-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.4-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
 [Features](#features) • [Installation](#installation) • [API](#api) • [Usage](#usage) • [Contributing](#contributing)
