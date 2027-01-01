@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05080d"/>
+      <stop offset="50%" stop-color="#0a1320"/>
+      <stop offset="100%" stop-color="#05080d"/>
+    </linearGradient>
+
+    <radialGradient id="glowCenter" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 180) scale(440 240)">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#0891b2" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#05080d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cyanWave" x1="600" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#22d3ee" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#67e8f9" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="amberWave" x1="600" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#f59e0b" stop-opacity="0.88"/>
+      <stop offset="85%" stop-color="#fcd34d" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <linearGradient id="emeraldWave" x1="740" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#047857" stop-opacity="0.1"/>
+      <stop offset="25%" stop-color="#34d399" stop-opacity="0.92"/>
+      <stop offset="88%" stop-color="#6ee7b7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="scrim" x1="0" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05080d" stop-opacity="0.95"/>
+      <stop offset="76%" stop-color="#05080d" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#05080d" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="wideGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.65" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#grid)"/>
+  <rect width="1280" height="360" fill="url(#glowCenter)"/>
+
+  <!-- Sleek hairline border with corner accents -->
+  <rect x="18" y="18" width="1244" height="324" rx="14" stroke="#1e293b" stroke-width="1.2"/>
+  <path d="M18 46 V18 H46" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M1234 18 H1262 V46" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M18 314 V342 H46" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M1234 342 H1262 V314" stroke="#34d399" stroke-width="2" stroke-opacity="0.6"/>
+
+  <!-- Vertical boundary markers -->
+  <g stroke="#334155" stroke-width="1" stroke-dasharray="3 5" stroke-opacity="0.65">
+    <line x1="820" y1="48" x2="820" y2="312"/>
+    <line x1="990" y1="48" x2="990" y2="312"/>
+    <line x1="1150" y1="48" x2="1150" y2="312"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b" letter-spacing="1.4">
+    <text x="820" y="40" text-anchor="middle">INIT</text>
+    <text x="990" y="40" text-anchor="middle">ASYNC</text>
+    <text x="1150" y="40" text-anchor="middle">CLEAR</text>
+  </g>
+
+  <!-- Soft optical glow behind threads -->
+  <g opacity="0.34" filter="url(#wideGlow)" fill="none" stroke-linecap="round">
+    <path d="M 600 248 C 700 248, 740 120, 820 120 C 905 120, 905 186, 990 186 C 1070 186, 1070 106, 1150 106 C 1210 106, 1230 142, 1262 142" stroke="#22d3ee" stroke-width="7"/>
+    <path d="M 600 112 C 695 112, 740 236, 820 236 C 905 236, 905 94, 990 94 C 1070 94, 1070 232, 1150 232 C 1210 232, 1230 198, 1262 198" stroke="#f59e0b" stroke-width="6"/>
+    <path d="M 820 120 C 895 120, 910 278, 990 278 C 1070 278, 1080 288, 1150 288 C 1210 288, 1230 264, 1262 264" stroke="#34d399" stroke-width="5"/>
+  </g>
+
+  <!-- Crisp braided async threads -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 600 112 C 695 112, 740 236, 820 236 C 905 236, 905 94, 990 94 C 1070 94, 1070 232, 1150 232 C 1210 232, 1230 198, 1262 198" stroke="url(#amberWave)" stroke-width="2.8"/>
+    <path d="M 820 120 C 895 120, 910 278, 990 278 C 1070 278, 1080 288, 1150 288 C 1210 288, 1230 264, 1262 264" stroke="url(#emeraldWave)" stroke-width="2.4" stroke-dasharray="8 4"/>
+    <path d="M 600 248 C 700 248, 740 120, 820 120 C 905 120, 905 186, 990 186 C 1070 186, 1070 106, 1150 106 C 1210 106, 1230 142, 1262 142" stroke="url(#cyanWave)" stroke-width="3.6"/>
+  </g>
+
+  <!-- Boundary nodes -->
+  <g filter="url(#glow)">
+    <circle cx="820" cy="120" r="8.5" fill="#06121e" stroke="#22d3ee" stroke-width="2.6"/>
+    <circle cx="820" cy="120" r="2.8" fill="#67e8f9"/>
+    <circle cx="990" cy="186" r="8" fill="#06121e" stroke="#22d3ee" stroke-width="2.4"/>
+    <circle cx="990" cy="186" r="2.5" fill="#67e8f9"/>
+    <circle cx="1150" cy="106" r="8" fill="#06121e" stroke="#22d3ee" stroke-width="2.4"/>
+    <circle cx="1150" cy="106" r="2.5" fill="#67e8f9"/>
+
+    <circle cx="820" cy="236" r="7.5" fill="#06121e" stroke="#f59e0b" stroke-width="2.4"/>
+    <circle cx="820" cy="236" r="2.4" fill="#fcd34d"/>
+    <circle cx="990" cy="94" r="7.5" fill="#06121e" stroke="#f59e0b" stroke-width="2.4"/>
+    <circle cx="990" cy="94" r="2.4" fill="#fcd34d"/>
+    <circle cx="1150" cy="232" r="7.5" fill="#06121e" stroke="#f59e0b" stroke-width="2.4"/>
+    <circle cx="1150" cy="232" r="2.4" fill="#fcd34d"/>
+
+    <circle cx="990" cy="278" r="7" fill="#06121e" stroke="#34d399" stroke-width="2.2"/>
+    <circle cx="990" cy="278" r="2.2" fill="#6ee7b7"/>
+    <circle cx="1150" cy="288" r="7" fill="#06121e" stroke="#34d399" stroke-width="2.2"/>
+    <circle cx="1150" cy="288" r="2.2" fill="#6ee7b7"/>
+  </g>
+
+  <!-- Floating correlation pill -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+    <rect x="838" y="62" width="128" height="24" rx="12" fill="#08202c" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.85"/>
+    <circle cx="852" cy="74" r="3" fill="#22d3ee"/>
+    <text x="861" y="78" fill="#cffafe">cid:7f3a..e804</text>
+
+    <rect x="1008" y="294" width="124" height="24" rx="12" fill="#07211a" stroke="#34d399" stroke-width="1" stroke-opacity="0.85"/>
+    <circle cx="1022" cy="306" r="3" fill="#34d399"/>
+    <text x="1031" y="310" fill="#d1fae5">parent:7f3a</text>
+  </g>
+
+  <!-- Left scrim for crisp text -->
+  <rect x="19" y="19" width="700" height="322" rx="13" fill="url(#scrim)"/>
+
+  <!-- Eyebrow pill -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1.2">
+    <rect x="64" y="62" width="246" height="28" rx="6" fill="#0c1926" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.45"/>
+    <circle cx="80" cy="76" r="3.5" fill="#22d3ee"/>
+    <text x="93" y="80" fill="#67e8f9">@psenger/async-context-id</text>
+  </g>
+
+  <!-- Main wordmark -->
+  <text x="64" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#f8fafc" letter-spacing="-2.2">async-<tspan fill="#22d3ee">context-id</tspan></text>
+
+  <!-- Subtitle -->
+  <text x="66" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#cbd5e1">Correlation ID tracking &amp; isolated context storage for Node.js</text>
+
+  <!-- Spec pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+    <rect x="66" y="256" width="122" height="30" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="127" y="275" text-anchor="middle" fill="#67e8f9">async_hooks</text>
+
+    <rect x="200" y="256" width="108" height="30" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="254" y="275" text-anchor="middle" fill="#34d399">zero deps</text>
+
+    <rect x="320" y="256" width="136" height="30" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="388" y="275" text-anchor="middle" fill="#fcd34d">LRU + TTL maps</text>
+  </g>
+</svg>
